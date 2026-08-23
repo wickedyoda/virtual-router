@@ -1,0 +1,9 @@
+*.bin
+*.iso
+*.qcow2
+*.vmdk
+*.img
+*.tar.gz
+firmware/extracted/
+firmware/downloads/
+.DS_Store

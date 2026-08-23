@@ -1,0 +1,7 @@
+FROM scratch
+# Dockerfile for containerized OpenWrt/ARM rootfs
+ADD rootfs.tar.gz /
+
+EXPOSE 80 443 22 53/udp 67/udp
+
+CMD ["/sbin/init"]
