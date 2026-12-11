@@ -1,0 +1,11 @@
+misconfigurations:
+  # The image is a vendor router root filesystem: /sbin/init, dropbear and the
+  # vendor daemons all run as root by design, and the emulation is only useful
+  # if they do. Privileges are bounded by the container and its capabilities.
+  - id: DS-0002
+    paths:
+      - "docker/Dockerfile.rootfs"
+    statement: >-
+      Router firmware init requires root inside the container. Isolation comes
+      from the container boundary and dropped capabilities, not from USER.
+    expired_at: 2027-06-30

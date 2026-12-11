@@ -1,0 +1,37 @@
+version: 2
+updates:
+  # Workflow actions are the quietest supply-chain risk in a small repo: a
+  # pinned tag can be moved under you.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+
+  # Base images used by docker/Dockerfile.rootfs and by the CI jobs
+  # themselves live here as well as in the workflow env block.
+  - package-ecosystem: docker
+    directory: /docker
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "docker"
+
+  # Python arrives with the vrl CLI (M1 in docs/ROADMAP.md); enabling the
+  # ecosystem now means the first dependency commit is already covered.
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps"
