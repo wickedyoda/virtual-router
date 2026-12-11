@@ -24,14 +24,3 @@ updates:
     open-pull-requests-limit: 3
     commit-message:
       prefix: "docker"
-
-  # Python arrives with the vrl CLI (M1 in docs/ROADMAP.md); enabling the
-  # ecosystem now means the first dependency commit is already covered.
-  - package-ecosystem: pip
-    directory: /
-    schedule:
-      interval: weekly
-      day: monday
-    open-pull-requests-limit: 3
-    commit-message:
-      prefix: "deps"

@@ -43,8 +43,9 @@ temporarily remove the requirement deliberately.
 
 ## Dependabot
 
-`.github/dependabot.yml` keeps three ecosystems current, weekly, grouped to
-avoid a PR storm: `github-actions`, `docker` (the base images used by the build)
-and `pip` (from M1 onward, when the `vrl` CLI brings dependencies). Dependabot
-PRs run the same gates as anything else; a bump that breaks the build fails
-visibly.
+`.github/dependabot.yml` keeps two ecosystems current, weekly, grouped to avoid
+a PR storm: `github-actions` and `docker` (the base images used by the build).
+The `pip` ecosystem is deliberately absent until M1 lands a `pyproject.toml` —
+Dependabot reports a hard failure for an ecosystem with no manifest, and a red
+Dependabot run in the Actions tab is worse than a missing one. Dependabot PRs
+run the same gates as anything else; a bump that breaks the build fails visibly.
